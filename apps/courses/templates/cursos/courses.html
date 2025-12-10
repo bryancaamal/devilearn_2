@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %} Todos los cursos {% endblock title %}
+
+{% block custom_styles %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+{% endblock custom_styles %}
+
+{% block content %}
+    
+    <div class="layout">
+
+        <div class="sidebar">
+                        <div class="logo">
+                <img src="{% static 'images/devilearn.png' %}" alt="Logo">
+            </div>
+            <ul class="menu">
+                <li><a class="menu-option" href="index.html"><i
+                            class="fa-solid fa-house icon"></i><span>Dashboard</span></a>
+                </li>
+                <li><a class="menu-option" href="courses.html"><i
+                            class="fa-solid fa-chalkboard-user icon"></i><span>Cursos</span></a></li>
+
+
+            </ul>
+            <ul class="bottom-menu">
+                <li><a class="menu-option" href="#"><i class="fa-solid fa-question icon"></i><span>Soporte</span></a>
+                </li>
+                <li><a class="menu-option" href="#"><i class="fa-solid fa-gear icon"></i><span>Configuración</span></a>
+                </li>
+            </ul>
+        </div>
+
+
+        <!-- Main content -->
+        <div class="main-content">
+            <!-- Header -->
+            {% include "includes/header.html" %}
+            <!-- Aquí va el contenido de la página -->
+            <main>
+                <!-- === COURSE CARDS === -->
+
+                <div class="carousel-wrapper">
+                    <div class="course-grid">
+                        <div class="course-grid">
+                        
+
+
+                            
+                            {% for course in courses %}
+                             <div class="course-card">
+                                <a href="{% url 'course_detail' %}">
+                                    <img src="{% static 'images/curso_1.jpg' %}" alt="Course Image" class="course-img" />
+                                    <div class="course-info">
+                                        <div class="course-rating">
+                                            <span class="tag beginner">{{course.level}}</span>
+                                            <div class="course-meta">
+                                                <span><i class="fa-solid fa-star"></i> {{course.rating}}</span>
+                                            </div>
+                                        </div>
+
+                                        <h3 class="course-title">{{course.course_title}}</h3>
+                                        <div class="author"><img src="{{course.instructor_image}}"
+                                                alt=""><span>{{course.instructor}}</span></div>
+                                    </div>
+
+                                </a>
+                            </div>   
+                            {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+    <script src="{% static 'js/script.js' %}"></script>
+{% endblock content %}
+
+
+{% block scripts %}
+    <script src="{% static 'js/script.js' %}"></script>
+{% endblock scripts %}
+    
